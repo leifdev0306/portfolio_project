@@ -1,0 +1,99 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Proyectos - Mi Portafolio{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+    <h1 class="text-center mb-5">Mis Proyectos</h1>
+    
+    <div class="row">
+        {% for project in projects %}
+        <div class="col-lg-6 mb-5">
+            <div class="card h-100 project-card">
+                <!-- Carrusel de Imágenes -->
+                {% if project.images.all %}
+                <div id="projectCarousel{{ project.id }}" class="carousel slide" data-bs-ride="carousel">
+                    <!-- Indicadores -->
+                    {% if project.images.count > 1 %}
+                    <div class="carousel-indicators">
+                        {% for image in project.images.all %}
+                        <button type="button" data-bs-target="#projectCarousel{{ project.id }}" 
+                                data-bs-slide-to="{{ forloop.counter0 }}" 
+                                class="{% if forloop.first %}active{% endif %}" 
+                                aria-current="{% if forloop.first %}true{% endif %}" 
+                                aria-label="Slide {{ forloop.counter }}"></button>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Imágenes -->
+                    <div class="carousel-inner">
+                        {% for image in project.images.all %}
+                        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                            <img src="{{ image.image.url }}" 
+                                 class="d-block w-100 project-image" 
+                                 alt="{{ image.caption|default:project.title }}">
+                            {% if image.caption %}
+                            <div class="carousel-caption d-none d-md-block">
+                                <p>{{ image.caption }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Controles -->
+                    {% if project.images.count > 1 %}
+                    <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel{{ project.id }}" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel{{ project.id }}" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div class="project-image-placeholder">
+                    <div class="placeholder-content">
+                        <i class="fas fa-image fa-3x text-muted"></i>
+                        <p class="text-muted mt-2">No hay imágenes disponibles</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ project.title }}</h5>
+                    {% if project.featured %}
+                    <span class="badge bg-primary mb-2">Destacado</span>
+                    {% endif %}
+                    <p class="card-text">{{ project.description }}</p>
+                    <p class="text-muted"><strong>Tecnologías:</strong> {{ project.technologies }}</p>
+                    <p class="text-muted"><small>Completado: {{ project.date_completed|date:"F Y" }}</small></p>
+                </div>
+                <div class="card-footer">
+                    {% if project.project_url %}
+                    <a href="{{ project.project_url }}" class="btn btn-primary btn-sm" target="_blank">
+                        <i class="fas fa-external-link-alt me-1"></i>Ver Proyecto
+                    </a>
+                    {% endif %}
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" class="btn btn-outline-dark btn-sm" target="_blank">
+                        <i class="fab fa-github me-1"></i>GitHub
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <div class="empty-state">
+                <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                <p>No hay proyectos para mostrar.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

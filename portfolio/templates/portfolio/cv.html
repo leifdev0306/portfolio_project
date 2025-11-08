@@ -1,0 +1,157 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}CV - Mi Portafolio{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-body text-center">
+                    {% if personal_info.profile_picture %}
+                    <img src="{{ personal_info.profile_picture.url }}" alt="{{ personal_info.name }}" class="img-fluid rounded-circle mb-3" style="max-width: 200px;">
+                    {% endif %}
+                    <h3>{{ personal_info.name }}</h3>
+                    <p class="text-muted">{{ personal_info.title }}</p>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Información de Contacto</h5>
+                </div>
+                <div class="card-body">
+                    <p><i class="fas fa-envelope me-2"></i>{{ personal_info.email }}</p>
+                    <p><i class="fas fa-phone me-2"></i>{{ personal_info.phone }}</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>{{ personal_info.location }}</p>
+                    {% if personal_info.linkedin_url %}
+                    <p><i class="fab fa-linkedin me-2"></i><a href="{{ personal_info.linkedin_url }}" target="_blank">LinkedIn</a></p>
+                    {% endif %}
+                    {% if personal_info.github_url %}
+                    <p><i class="fab fa-github me-2"></i><a href="{{ personal_info.github_url }}" target="_blank">GitHub</a></p>
+                    {% endif %}
+                    {% if personal_info.website_url %}
+                    <p><i class="fas fa-globe me-2"></i><a href="{{ personal_info.website_url }}" target="_blank">Sitio Web</a></p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Habilidades</h5>
+                </div>
+                <div class="card-body">
+                    {% for skill in skills %}
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span>{{ skill.name }}</span>
+                            <span class="text-muted">{{ skill.proficiency }}/10</span>
+                        </div>
+                        <div class="progress" style="height: 5px;">
+                            <div class="progress-bar" role="progressbar" style="width: {{ skill.proficiency }}0%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-8">
+            <!-- About -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Sobre Mí</h5>
+                </div>
+                <div class="card-body">
+                    <p>{{ personal_info.about_me }}</p>
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Experiencia Laboral</h5>
+                </div>
+                <div class="card-body">
+                    {% for experience in experiences %}
+                    <div class="mb-4">
+                        <h6>{{ experience.position }}</h6>
+                        <p class="text-primary mb-1">{{ experience.company }}</p>
+                        <p class="text-muted mb-2">
+                            {{ experience.start_date|date:"M Y" }} - 
+                            {% if experience.current %}
+                            Presente
+                            {% else %}
+                            {{ experience.end_date|date:"M Y" }}
+                            {% endif %}
+                        </p>
+                        <p>{{ experience.description }}</p>
+                        {% if not forloop.last %}<hr>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Educación</h5>
+                </div>
+                <div class="card-body">
+                    {% for edu in education %}
+                    <div class="mb-4">
+                        <h6>{{ edu.degree }}</h6>
+                        <p class="text-primary mb-1">{{ edu.institution }}</p>
+                        <p class="text-muted mb-1">{{ edu.field_of_study }}</p>
+                        <p class="text-muted mb-2">
+                            {{ edu.start_date|date:"M Y" }} - 
+                            {% if edu.current %}
+                            Presente
+                            {% else %}
+                            {{ edu.end_date|date:"M Y" }}
+                            {% endif %}
+                        </p>
+                        {% if edu.description %}
+                        <p>{{ edu.description }}</p>
+                        {% endif %}
+                        {% if not forloop.last %}<hr>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            {% if certifications %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Certificaciones</h5>
+                </div>
+                <div class="card-body">
+                    {% for cert in certifications %}
+                    <div class="mb-3">
+                        <h6>{{ cert.name }}</h6>
+                        <p class="text-primary mb-1">{{ cert.issuing_organization }}</p>
+                        <p class="text-muted mb-1">Emitido: {{ cert.issue_date|date:"M Y" }}</p>
+                        {% if cert.expiration_date %}
+                        <p class="text-muted mb-1">Expira: {{ cert.expiration_date|date:"M Y" }}</p>
+                        {% endif %}
+                        {% if cert.credential_id %}
+                        <p class="text-muted mb-1">ID: {{ cert.credential_id }}</p>
+                        {% endif %}
+                        {% if cert.credential_url %}
+                        <a href="{{ cert.credential_url }}" target="_blank" class="btn btn-sm btn-outline-primary">Ver Credencial</a>
+                        {% endif %}
+                        {% if not forloop.last %}<hr>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
